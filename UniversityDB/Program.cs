@@ -237,8 +237,8 @@ class Program
             Console.Write("Введіть прізвище: "); dto.LastName = Console.ReadLine();
             Console.Write("Введіть Email: "); dto.Email = Console.ReadLine();
             Console.Write("Введіть ProgramID (напр., 1): "); dto.ProgramID = int.Parse(Console.ReadLine());
-            dto.PasswordHash = "hash_default"; // Пароль-заглушка
-            dto.DateOfBirth = new DateTime(2005, 1, 1); // Дата-заглушка
+            dto.PasswordHash = "hash_default"; 
+            dto.DateOfBirth = new DateTime(2005, 1, 1); 
 
             using (var uow = new UnitOfWork(_connectionString))
             {
@@ -386,7 +386,7 @@ class Program
             int adminId = int.Parse(Console.ReadLine());
             using (var uow = new UnitOfWork(_connectionString))
             {
-                // Цей метод знаходиться в StudentRepository, але це не страшно
+                
                 uow.Students.SoftDeleteUser(userId, adminId);
                 uow.SaveChanges();
                 SetColor(ConsoleColor.Green, $"УСПІХ! Користувача {userId} позначено як видаленого.");

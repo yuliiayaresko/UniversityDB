@@ -7,11 +7,11 @@ public class UnitOfWork : IUnitOfWork
     private IDbTransaction _transaction;
     private bool _disposed;
 
-    // Існуючі
+    
     public IStudentRepository Students { get; private set; }
     public IEnrollmentRepository Enrollments { get; private set; }
 
-    // НОВІ
+    
     public IProfessorRepository Professors { get; private set; }
     public IFacultyRepository Faculties { get; private set; }
     public IDepartmentRepository Departments { get; private set; }
@@ -27,11 +27,11 @@ public class UnitOfWork : IUnitOfWork
         _connection.Open();
         _transaction = _connection.BeginTransaction();
 
-        // Ініціалізуємо усі репозиторії
+        
         Students = new SqlStudentRepository(this);
         Enrollments = new SqlEnrollmentRepository(this);
 
-        // НОВІ
+        
         Professors = new SqlProfessorRepository(this);
         Faculties = new SqlFacultyRepository(this);
         Departments = new SqlDepartmentRepository(this);
