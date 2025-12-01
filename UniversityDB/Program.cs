@@ -3,7 +3,8 @@ using System.IO;
 using System.Linq;
 using System.Text; 
 using Microsoft.Extensions.Configuration;
-using Dapper; 
+using Dapper;
+
 
 class Program
 {
@@ -39,19 +40,23 @@ class Program
             Console.WriteLine("\n--- ГОЛОВНЕ МЕНЮ ---");
             Console.WriteLine("1. Меню Студентських Операцій");
             Console.WriteLine("2. Меню Адміністрування");
-            Console.WriteLine("3. Вийти");
+            Console.WriteLine("9. Тест NoSQL vs SQL (Лабораторна)"); 
+            Console.WriteLine("0. Вийти"); 
             Console.Write("Ваш вибір: ");
             string choice = Console.ReadLine();
 
             switch (choice)
             {
                 case "1":
-                    RunStudentMenuLoop(); 
+                    RunStudentMenuLoop();
                     break;
                 case "2":
-                    RunAdminMenuLoop(); 
+                    RunAdminMenuLoop();
                     break;
-                case "3":
+                case "9":
+                    new BenchmarkService(_connectionString).RunFullTest();
+                    break;
+                case "0":
                     isRunning = false;
                     SetColor(ConsoleColor.Cyan, "Дякуємо за роботу. До побачення!");
                     break;
